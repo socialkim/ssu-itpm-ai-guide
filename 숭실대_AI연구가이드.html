@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>숭실대 IT정책경영학부 박사과정 AI 연구 가이드</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{
+  --ssu-blue:#003478;--ssu-blue-light:#E8EFF8;--ssu-blue-mid:#1A5CB0;
+  --deep:#0A1628;--warm:#F8F7F4;--cream:#F2F0EB;
+  --coral:#D4654A;--coral-light:#FDEEE9;
+  --teal:#1A8A7D;--teal-light:#E6F5F3;
+  --amber:#D4A03C;--amber-light:#FBF3E0;
+  --purple:#6B4FA0;--purple-light:#F0EBF8;
+  --green:#2D8A4E;--green-light:#E8F5ED;
+  --red:#C0392B;--red-light:#FDECEA;
+  --txt:#1A1A2E;--body:#3A3A4A;--muted:#6B7280;
+  --border:#E0DDD6;--white:#FFFFFF;--card:#FAFAF8;
+  --radius:14px;--radius-sm:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --font:'Pretendard Variable',-apple-system,system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--warm);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+
+.hero{background:linear-gradient(135deg,var(--ssu-blue) 0%,#0A2A5E 60%,#1A3A6C 100%);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:var(--teal);opacity:.1;border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-80px;left:20%;width:320px;height:320px;background:var(--amber);opacity:.06;border-radius:50%}
+.hero-inner{position:relative;z-index:1;max-width:960px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:6px 18px;font-size:13px;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:.3px;margin-bottom:16px}
+.hero h1{font-size:clamp(26px,5vw,36px);font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.02em}
+.hero .subtitle{font-size:clamp(14px,2.5vw,18px);color:rgba(255,255,255,.65);font-weight:500}
+
+.mode-bar{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.mode-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.mode-inner::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:14px 16px;font-size:13px;font-weight:500;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;font-family:var(--font);white-space:nowrap}
+.nav-btn:hover{color:var(--body)}
+.nav-btn.active{color:var(--ssu-blue);border-bottom-color:var(--ssu-blue)}
+
+.main{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.section{display:none}
+.section.active{display:block}
+.session-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.session-num{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.session-header h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.session-desc{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;padding-left:52px}
+
+.info-box{background:var(--ssu-blue-light);border-left:4px solid var(--ssu-blue);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;font-size:.88rem;color:var(--body);margin-bottom:1.5rem;line-height:1.7}
+.info-box strong{color:var(--ssu-blue)}
+.info-box.warn{background:var(--coral-light);border-left-color:var(--coral)}
+.info-box.warn strong{color:var(--coral)}
+.info-box.tip{background:var(--teal-light);border-left-color:var(--teal)}
+.info-box.tip strong{color:var(--teal)}
+
+.section-divider{font-size:12px;font-weight:700;color:var(--ssu-blue);text-transform:uppercase;letter-spacing:1px;margin:2rem 0 1rem;padding-bottom:8px;border-bottom:2px solid var(--ssu-blue);display:inline-block}
+
+.prompt-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden;transition:border-color .2s}
+.prompt-card:hover{border-color:#ccc}
+.prompt-card-header{display:flex;align-items:center;gap:10px;padding:1rem 1.25rem;flex-wrap:wrap}
+.prompt-step{font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;flex-shrink:0;letter-spacing:.03em}
+.step-blue{background:var(--ssu-blue-light);color:#002255}
+.step-teal{background:var(--teal-light);color:#0D6B61}
+.step-coral{background:var(--coral-light);color:#A14030}
+.step-amber{background:var(--amber-light);color:#9A7520}
+.step-purple{background:var(--purple-light);color:#4A2D80}
+.step-green{background:var(--green-light);color:#1B6B35}
+.prompt-card-title{font-size:.92rem;font-weight:600;flex:1}
+.tool-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--muted);flex-shrink:0}
+.copy-btn{flex-shrink:0;padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;color:var(--muted);font-size:11px;font-family:var(--font)}
+.copy-btn:hover{background:var(--ssu-blue-light);border-color:var(--ssu-blue);color:var(--ssu-blue)}
+.copy-btn.copied{background:var(--teal-light);border-color:var(--teal);color:var(--teal)}
+.prompt-body{padding:0 1.25rem 1.25rem}
+.prompt-text{font-size:.84rem;line-height:1.75;color:var(--body);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.15rem;white-space:pre-wrap;word-break:keep-all;cursor:pointer;position:relative;transition:border-color .2s}
+.prompt-text:hover{border-color:#ccc}
+
+.var-toggle{display:flex;align-items:center;gap:6px;padding:10px 1.25rem;border-top:1px solid var(--border);cursor:pointer;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--card);transition:background .15s;user-select:none}
+.var-toggle:hover{background:var(--cream)}
+.var-toggle svg{width:14px;height:14px;transition:transform .2s}
+.var-toggle.open svg{transform:rotate(90deg)}
+.var-list{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.var-list.open{max-height:5000px}
+.var-item{padding:10px 1.25rem;border-top:1px solid var(--border)}
+.var-item-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.var-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--ssu-blue-light);color:var(--ssu-blue)}
+.var-label{font-size:12px;font-weight:600;color:var(--body)}
+.var-prompt{font-size:.82rem;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px 12px;cursor:pointer;transition:border-color .2s;position:relative}
+.var-prompt:hover{border-color:var(--ssu-blue)}
+.var-copy{position:absolute;top:6px;right:8px;font-size:10px;background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--muted)}
+
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:1.5rem}
+@media(max-width:500px){.tool-grid{grid-template-columns:1fr}}
+.tool-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:all .2s;box-shadow:var(--shadow)}
+.tool-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.tool-icon{font-size:28px;margin-bottom:6px}
+.tool-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.tool-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.tool-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ssu-blue);text-decoration:none;margin-top:8px;font-weight:600}
+.tool-link:hover{text-decoration:underline}
+
+.site-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:1.5rem}
+.site-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start}
+.site-card .icon{font-size:24px;flex-shrink:0;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.site-card h4{font-size:14px;font-weight:700;margin-bottom:2px}
+.site-card .url{font-size:11px;color:var(--ssu-blue);text-decoration:none;word-break:break-all}
+.site-card .desc{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}
+.site-tag{font-size:9px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:6px}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1.5rem}
+.compare-table th{background:var(--deep);color:#fff;padding:10px 12px;text-align:left;font-weight:600}
+.compare-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.compare-table tr:nth-child(even) td{background:var(--card)}
+
+.workflow-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.workflow-card h3{font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:var(--deep)}
+.workflow-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wf-step{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;background:var(--ssu-blue-light);color:var(--ssu-blue)}
+.wf-arrow{font-size:16px;color:var(--muted)}
+
+.tip-card{background:linear-gradient(135deg,#FFF8E1,#FFF3E0);border:1px solid #FFE0B2;border-radius:var(--radius);padding:1rem 1.15rem;margin-bottom:1rem;font-size:.84rem;line-height:1.7}
+.tip-card strong{color:var(--amber)}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:all .35s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.font-ctrl{position:fixed;bottom:20px;right:20px;display:flex;gap:6px;z-index:100}
+.font-ctrl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--white);font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);font-family:var(--font)}
+.font-ctrl button:hover{background:var(--ssu-blue);color:#fff;border-color:var(--ssu-blue)}
+
+@media(max-width:600px){.workflow-steps{flex-direction:column;align-items:stretch}.wf-arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">숭실대학교 IT정책경영학부 · 박사과정</div>
+    <h1>AI 활용 연구 가이드</h1>
+    <p class="subtitle">논문 작성부터 데이터 분석까지, AI로 연구 생산성을 높이는 실전 가이드</p>
+  </div>
+</div>
+
+<div class="mode-bar">
+  <div class="mode-inner">
+    <button class="nav-btn active" data-tab="s0">🚀 시작하기</button>
+    <button class="nav-btn" data-tab="s1">📚 문헌 검색</button>
+    <button class="nav-btn" data-tab="s2">📝 논문 작성</button>
+    <button class="nav-btn" data-tab="s3">📊 데이터 분석</button>
+    <button class="nav-btn" data-tab="s4">🔬 연구 방법론</button>
+    <button class="nav-btn" data-tab="s5">⚖️ AI 도구 비교</button>
+    <button class="nav-btn" data-tab="s6">🌐 논문 AI 사이트</button>
+    <button class="nav-btn" data-tab="s7">💡 프롬프트 원칙</button>
+    <button class="nav-btn" data-tab="s8">🗃️ Obsidian</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ====== S0: 시작하기 ====== -->
+<div class="section active" id="sec-s0">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--ssu-blue);">🚀</div>
+    <h2>AI 연구 도구 시작하기</h2>
+  </div>
+  <p class="session-desc">박사 과정 연구에 활용할 수 있는 핵심 AI 도구 4종과 기본 설정 방법입니다.</p>
+
+  <div class="info-box">
+    <strong>핵심 메시지</strong> — AI는 논문을 대신 써주는 도구가 아닙니다. <em>연구의 각 단계에서 생산성을 2~5배 높여주는 '연구 보조원'</em>입니다. 문헌 검색, 선행연구 정리, 데이터 분석, 초고 작성, 교정 등 반복적 작업에서 큰 도움을 받을 수 있습니다.
+  </div>
+
+  <div class="section-divider">핵심 AI 도구 4종</div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🟣</div>
+      <div class="tool-name">Claude (Anthropic)</div>
+      <div class="tool-desc">긴 문서 분석, 논리적 글쓰기, 코드 작성에 강점. PDF 업로드 후 논문 요약/분석 가능. 한 번에 20만 토큰 처리.</div>
+      <a class="tool-link" href="https://claude.ai" target="_blank">claude.ai →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🟢</div>
+      <div class="tool-name">ChatGPT (OpenAI)</div>
+      <div class="tool-desc">범용 대화형 AI. 데이터 분석(Code Interpreter), 웹 검색, 이미지 생성 통합. GPT-4o 모델 추천.</div>
+      <a class="tool-link" href="https://chat.openai.com" target="_blank">chat.openai.com →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🔵</div>
+      <div class="tool-name">Gemini (Google)</div>
+      <div class="tool-desc">Google 생태계 연동(Gmail, Drive, Scholar). Deep Research 기능으로 자동 문헌 조사. 무료 앱 사용 가능.</div>
+      <a class="tool-link" href="https://gemini.google.com" target="_blank">gemini.google.com →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📒</div>
+      <div class="tool-name">NotebookLM (Google)</div>
+      <div class="tool-desc">업로드한 문서 안에서만 답변 → 환각(hallucination) 최소화. 논문 PDF 다수 업로드 후 교차 분석에 최적.</div>
+      <a class="tool-link" href="https://notebooklm.google.com" target="_blank">notebooklm.google.com →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🔶</div>
+      <div class="tool-name">Perplexity AI</div>
+      <div class="tool-desc">AI 기반 검색 엔진. 모든 답변에 출처(인용) 자동 첨부. Deep Research 모드로 100+ 소스 분석 → 5~15페이지 보고서 자동 생성. 학술 연구 정확도 82.4%.</div>
+      <a class="tool-link" href="https://perplexity.ai" target="_blank">perplexity.ai →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">⚡</div>
+      <div class="tool-name">Grok (xAI)</div>
+      <div class="tool-desc">X(Twitter) 실시간 데이터 통합. DeepSearch로 상충하는 정보를 추론·종합. 200만 토큰 컨텍스트(1,500페이지). 민감한 주제에 대한 열린 토론 가능.</div>
+      <a class="tool-link" href="https://grok.com" target="_blank">grok.com →</a>
+    </div>
+  </div>
+
+  <div class="info-box warn">
+    <strong style="color:var(--coral);">학술 윤리 주의사항</strong><br><br>
+    <strong>① AI 생성 텍스트를 그대로 논문에 사용하지 마세요.</strong> AI는 초안 도구이며, 최종 작성은 반드시 본인이 해야 합니다.<br>
+    <strong>② AI가 만든 참고문헌을 반드시 검증하세요.</strong> AI는 존재하지 않는 논문을 자신 있게 인용합니다(환각 현상).<br>
+    <strong>③ 학교/학과의 AI 사용 가이드라인을 확인하세요.</strong> 사용 범위와 표기 방법이 정해져 있을 수 있습니다.<br>
+    <strong>④ AI 활용 사실을 논문에 명시하세요.</strong> 방법론 또는 감사의 글에 AI 활용 내역을 기재하는 것이 학계 추세입니다.
+  </div>
+
+  <div class="section-divider">연구 단계별 AI 활용 맵</div>
+
+  <div class="workflow-card">
+    <h3>논문 작성 파이프라인 × AI 도구</h3>
+    <div class="workflow-steps">
+      <span class="wf-step">🔍 주제 탐색 (Perplexity / Gemini)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📰 최신 동향 (Grok DeepSearch)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📚 문헌 검색 (Elicit, Consensus)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📖 문헌 분석 (NotebookLM, Claude)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📝 초고 작성 (Claude, ChatGPT)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📊 데이터 분석 (ChatGPT Code Interpreter)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">✍️ 교정/번역 (Claude, DeepL)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S1: 문헌 검색 & 리뷰 ====== -->
+<div class="section" id="sec-s1">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--ssu-blue);">📚</div>
+    <h2>문헌 검색 & 선행연구 정리</h2>
+  </div>
+  <p class="session-desc">AI를 활용해 관련 논문을 빠르게 찾고, 선행연구를 체계적으로 정리하는 방법입니다.</p>
+
+  <div class="section-divider">1. 연구 주제 탐색 & 갭 발견</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#FF6B2B22;color:#FF6B2B;">Perplexity</span>
+      <span class="prompt-card-title">Deep Research로 출처 포함 문헌 조사</span>
+      <span class="tool-badge">Perplexity Deep Research</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">다음 연구 주제에 대한 학술 문헌 리뷰를 수행해줘.
+
+주제: [예: 공공부문 AI 거버넌스 프레임워크]
+
+요청 사항:
+1. 이 주제의 핵심 개념을 정의하고, 학술적으로 어떻게 논의되어 왔는지 정리
+2. 최근 5년간 가장 영향력 있는 논문 10편을 선별 (저자, 연도, 학술지, 피인용수)
+3. 연구 방법론 측면에서 양적 연구와 질적 연구의 비율 및 트렌드
+4. 아직 연구가 부족한 영역(Research Gap) 3~5가지 도출
+5. 한국 맥락에서의 연구 현황과 글로벌 연구와의 차이점
+
+각 주장에 반드시 학술 논문 출처를 포함해줘.</div>
+    </div>
+    <div class="var-toggle" onclick="toggleVar(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      Perplexity 연구 활용 프롬프트 4개
+    </div>
+    <div class="var-list">
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V1</span><span class="var-label">이론적 프레임워크 탐색</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[연구 주제]를 설명하는 데 가장 적합한 이론적 프레임워크를 5개 제안해줘. 각 이론에 대해: 1) 핵심 개념, 2) 이 주제에 적용된 대표 논문 2~3편, 3) 이 이론을 사용할 때의 장단점, 4) 다른 이론과의 결합 가능성. 학술 출처를 포함해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V2</span><span class="var-label">연구 방법론 트렌드</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[연구 분야]에서 최근 5년간 사용된 연구 방법론의 트렌드를 분석해줘. 양적 연구 vs 질적 연구 vs 혼합 연구의 비율, 가장 많이 사용된 분석 기법 Top 5, 새롭게 부상하는 방법론(예: 텍스트 마이닝, 네트워크 분석)이 있는지 출처와 함께 정리해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V3</span><span class="var-label">학술지 타겟팅</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[연구 주제]와 관련된 논문을 게재하기에 적합한 국내외 학술지를 추천해줘. 각 학술지에 대해: 1) 임팩트 팩터/KCI 등재 여부, 2) 주로 다루는 주제 범위, 3) 심사 기간 및 게재율, 4) 최근 이 주제와 관련된 게재 논문 예시. 국내 학술지 5개, 해외 학술지 5개를 포함해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V4</span><span class="var-label">상충 연구 결과 정리</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[예: AI 도입이 조직 성과에 미치는 영향]에 대해 상반된 연구 결과를 보여주는 논문들을 찾아줘. 긍정적 영향을 보고한 연구 vs 부정적/비유의 결과를 보고한 연구를 대비하고, 결과 차이의 원인(표본, 맥락, 측정 방법 등)을 분석해줘.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#1DA1F222;color:#1A8CD8;">Grok</span>
+      <span class="prompt-card-title">DeepSearch로 실시간 정책/여론 동향 분석</span>
+      <span class="tool-badge">Grok DeepSearch</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">다음 주제에 대해 최신 동향을 DeepSearch로 심층 조사해줘.
+
+주제: [예: 한국 정부의 AI 규제 정책 변화와 공공부문 반응]
+
+조사 범위:
+1. 최근 6개월간 관련 정부 정책 발표 및 법안 현황
+2. X(Twitter)에서 이 주제에 대한 전문가/여론 반응 분석
+3. 찬반 의견이 대립하는 쟁점 3가지와 각 입장의 근거
+4. 해외 주요국(미국, EU, 일본)의 유사 정책과 비교
+5. 이 동향이 학술 연구에 시사하는 점 (어떤 연구 질문이 가능한지)
+
+상충하는 정보가 있으면 양쪽 근거를 모두 제시하고, 출처를 명시해줘.</div>
+    </div>
+    <div class="var-toggle" onclick="toggleVar(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      Grok 연구 활용 프롬프트 3개
+    </div>
+    <div class="var-list">
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V1</span><span class="var-label">논쟁적 주제 다면 분석</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[예: AI의 일자리 대체 vs 일자리 창출]에 대해 양측의 주장을 학술적 근거와 실증 데이터로 정리해줘. 각 입장의 대표 학자/기관, 핵심 논거, 한계점을 포함. 이 논쟁에서 아직 해결되지 않은 학술적 질문은 무엇인지 도출해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V2</span><span class="var-label">대규모 문서 분석</span></div>
+        <div class="var-prompt" onclick="copyText(this)">아래 정책 보고서 전문을 분석해줘. [보고서 텍스트 붙여넣기 — Grok은 200만 토큰까지 처리 가능] 분석 항목: 1) 핵심 정책 방향 요약, 2) 이전 정책과의 변화점, 3) 학술 연구에서 검증이 필요한 가정/주장, 4) 이 정책의 예상 효과와 리스크, 5) 관련 학술 연구 키워드 제안.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V3</span><span class="var-label">기술 트렌드 vs 정책 갭</span></div>
+        <div class="var-prompt" onclick="copyText(this)">[예: 에이전트 AI 기술]의 최신 발전 동향을 정리하고, 이에 대한 한국 정부의 정책적 대응이 어떤 수준인지 분석해줘. 기술 발전 속도 vs 정책 대응 속도의 갭이 있다면 어디에서 발생하는지, 이것이 어떤 연구 기회를 만드는지 분석해줘.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-blue">Gemini</span>
+      <span class="prompt-card-title">Deep Research로 연구 동향 조사</span>
+      <span class="tool-badge">Gemini Deep Research</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">다음 주제에 대해 최근 5년간(2021~2026)의 학술 연구 동향을 조사해줘.
+
+주제: [예: 공공부문 AI 거버넌스 프레임워크]
+
+조사 항목:
+1. 이 분야의 주요 연구 흐름 3~4가지를 시기별로 정리
+2. 가장 많이 인용된 핵심 논문 10편 (저자, 연도, 학술지, 핵심 기여)
+3. 아직 연구가 부족한 영역(Research Gap) 3가지
+4. 한국 맥락에서 특히 연구가 필요한 주제
+5. 추천 키워드 조합 (Google Scholar, DBPIA 검색용)
+
+출처를 명시하고, 확인되지 않은 내용에는 [검증 필요] 표시를 해줘.</div>
+    </div>
+  </div>
+
+  <div class="section-divider">2. 선행연구 체계적 정리</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude</span>
+      <span class="prompt-card-title">논문 PDF → 구조화된 문헌 요약</span>
+      <span class="tool-badge">Claude (PDF 업로드)</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">업로드한 논문을 아래 형식으로 구조화해서 정리해줘.
+
+1. 서지 정보: 저자, 연도, 학술지, DOI
+2. 연구 목적: 이 논문이 답하려는 핵심 질문 (1~2문장)
+3. 이론적 프레임워크: 사용된 이론/모델
+4. 연구 방법: 연구 설계, 데이터 수집 방법, 분석 방법, 표본 크기
+5. 주요 발견: 핵심 결과 3~5개 (수치 포함)
+6. 한계점: 저자가 명시한 한계 + 내가 파악한 추가 한계
+7. 내 연구와의 관련성: [내 연구 주제: ___]와 어떻게 연결되는지
+8. 핵심 인용 문장: 내 논문에서 인용할 만한 핵심 문장 2~3개 (페이지 번호 포함)
+
+표 형식으로 정리해줘.</div>
+    </div>
+    <div class="var-toggle" onclick="toggleVar(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      문헌 정리 변형 프롬프트 3개
+    </div>
+    <div class="var-list">
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V1</span><span class="var-label">문헌 비교 매트릭스</span></div>
+        <div class="var-prompt" onclick="copyText(this)">업로드한 논문 3편을 비교 분석해줘. 비교 항목: 연구 질문, 이론적 배경, 방법론, 주요 발견, 한계점. 표로 정리하고, 3편의 공통점과 차이점을 마지막에 요약해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V2</span><span class="var-label">Research Gap 도출</span></div>
+        <div class="var-prompt" onclick="copyText(this)">업로드한 논문들을 종합적으로 분석해서, 아직 연구되지 않은 영역(Research Gap)을 도출해줘. 각 Gap에 대해: 1) 왜 이것이 Gap인지 근거, 2) 연구 가능한 질문 제안, 3) 적합한 연구 방법론 제안을 해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V3</span><span class="var-label">문헌 리뷰 초안</span></div>
+        <div class="var-prompt" onclick="copyText(this)">업로드한 논문들을 바탕으로, 아래 주제에 대한 문헌 리뷰 섹션의 초안을 작성해줘. 주제: [___]. 구성: 1) 개념 정의 및 이론적 배경, 2) 주제별 선행연구 분류 (3~4개 하위 주제로), 3) 선행연구의 한계와 본 연구의 위치. 학술 논문 문체로, 각 주장에 (저자, 연도) 형식의 인용을 포함해줘.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-amber">NotebookLM</span>
+      <span class="prompt-card-title">다수 논문 교차 분석 Q&A</span>
+      <span class="tool-badge">NotebookLM</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">업로드한 논문들을 바탕으로 답해줘:
+
+1. 이 논문들에서 공통적으로 사용된 이론적 프레임워크는 무엇인가?
+2. 연구 방법론 측면에서 가장 많이 사용된 접근법은?
+3. 논문들 간에 상반된 결론을 내린 부분이 있는가?
+4. 이 논문들이 공통적으로 제기하는 향후 연구 방향은?
+5. [내 연구 주제]와 직접적으로 관련된 발견을 시간순으로 정리해줘.
+
+각 답변에 근거가 되는 논문과 해당 부분을 인용해줘.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S2: 논문 작성 ====== -->
+<div class="section" id="sec-s2">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--teal);">📝</div>
+    <h2>논문 작성 보조</h2>
+  </div>
+  <p class="session-desc">서론부터 결론까지, AI를 활용해 논문 각 섹션의 초안을 효율적으로 작성하는 방법입니다.</p>
+
+  <div class="info-box warn">
+    <strong>중요</strong> — AI가 작성한 초안은 반드시 본인이 재작성해야 합니다. AI 출력을 그대로 사용하면 학술 윤리 위반이며, AI의 문체는 학술 논문의 정밀성에 미치지 못합니다. AI는 '빈 페이지의 공포'를 극복하는 시작점으로 활용하세요.
+  </div>
+
+  <div class="section-divider">서론 (Introduction)</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude</span>
+      <span class="prompt-card-title">서론 구조 잡기 + 초안</span>
+      <span class="tool-badge">Claude / ChatGPT</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 [IT정책/경영학] 분야 학술 논문 작성 전문가입니다.
+
+아래 정보를 바탕으로 학술 논문 서론의 구조와 초안을 작성해줘.
+
+연구 주제: [예: 공공기관의 AI 거버넌스가 디지털 혁신 성과에 미치는 영향]
+연구 목적: [예: AI 거버넌스 프레임워크가 공공기관의 디지털 혁신 성과에 미치는 영향을 실증적으로 분석]
+연구 배경: [예: 한국 정부의 AI 국가전략 발표 이후 공공부문 AI 도입 가속화]
+핵심 키워드: [예: AI 거버넌스, 디지털 혁신, 공공부문, 제도적 압력]
+
+서론 구성:
+1. 연구의 배경 및 필요성 (왜 이 연구가 지금 중요한가)
+2. 선행연구의 한계 (기존 연구에서 채워지지 않은 부분)
+3. 연구 목적 및 연구 질문
+4. 연구의 기대 기여 (이론적 + 실무적)
+5. 논문의 구성
+
+학술 논문 문체로, A4 2페이지 분량으로 작성해줘.
+주의: 인용은 (저자, 연도) 형식으로 넣되, 실제 존재 여부를 확인할 수 있도록 [검증 필요] 표시를 해줘.</div>
+    </div>
+  </div>
+
+  <div class="section-divider">연구 가설 & 모델</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-teal">Claude</span>
+      <span class="prompt-card-title">연구 가설 정교화 + 연구 모형 설계</span>
+      <span class="tool-badge">Claude / ChatGPT</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">아래 연구 주제에 대해 연구 가설과 연구 모형을 설계해줘.
+
+연구 주제: [___]
+이론적 배경: [예: 기술수용모델(TAM), 제도적 동형화 이론]
+독립변수: [예: AI 거버넌스 수준 (전략적 방향성, 데이터 관리, 윤리 가이드라인)]
+종속변수: [예: 디지털 혁신 성과 (프로세스 혁신, 서비스 혁신)]
+매개/조절변수: [예: 조직 학습 역량(매개), 조직 규모(조절)]
+
+요청:
+1. 연구 가설을 H1, H2, H3... 형태로 작성 (각 가설의 이론적 근거 1~2문장)
+2. 연구 모형을 텍스트로 시각화 (변수 간 관계를 화살표로 표현)
+3. 각 변수의 조작적 정의 제안
+4. 추천 분석 방법 (구조방정식, 회귀분석 등) 및 근거</div>
+    </div>
+  </div>
+
+  <div class="section-divider">결론 & 시사점</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-coral">Claude</span>
+      <span class="prompt-card-title">결론 및 시사점 초안</span>
+      <span class="tool-badge">Claude / ChatGPT</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">아래 연구 결과를 바탕으로 결론 및 시사점 섹션의 초안을 작성해줘.
+
+주요 연구 결과:
+- [가설 1 결과: 예) AI 거버넌스의 전략적 방향성은 프로세스 혁신에 유의한 정(+)의 영향]
+- [가설 2 결과: ...]
+- [가설 3 결과: ...]
+
+작성 구성:
+1. 연구 결과 요약 (각 가설 채택/기각 정리)
+2. 이론적 시사점 3가지 (기존 이론에 대한 기여)
+3. 실무적 시사점 3가지 (공공기관 관리자/정책 입안자에게 주는 함의)
+4. 연구의 한계점 및 향후 연구 방향 3가지
+
+학술 논문 문체로, 선행연구와의 비교를 포함해서 작성해줘.</div>
+    </div>
+  </div>
+
+  <div class="section-divider">영어 논문 작성 & 번역</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-blue">Claude</span>
+      <span class="prompt-card-title">한국어 → 학술 영어 번역 + 교정</span>
+      <span class="tool-badge">Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 사회과학 분야 영어 학술 논문 교정 전문가입니다.
+
+아래 한국어 텍스트를 SSCI급 학술지에 제출할 수 있는 수준의 학술 영어로 번역해줘.
+
+[한국어 텍스트 붙여넣기]
+
+번역 규칙:
+1. 학술 논문 문체 (formal, objective, precise)
+2. 수동태와 능동태를 적절히 혼용 (최근 학계 트렌드 반영)
+3. 전공 용어는 해당 분야에서 통용되는 영문 표현 사용
+4. 한 문장이 3줄을 넘지 않도록 간결하게
+5. 번역 후, 원문과 대조해서 의미가 왜곡된 부분이 없는지 확인
+
+번역문 아래에 다음을 추가:
+- 핵심 전공 용어 한영 대조표
+- 문장 구조 개선 제안 (있다면)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S3: 데이터 분석 ====== -->
+<div class="section" id="sec-s3">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--coral);">📊</div>
+    <h2>데이터 분석 보조</h2>
+  </div>
+  <p class="session-desc">설문 데이터, 통계 분석, 시각화를 AI로 효율적으로 수행하는 방법입니다.</p>
+
+  <div class="section-divider">설문 설계 & 측정도구</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude</span>
+      <span class="prompt-card-title">설문 문항 개발 + 타당도 검토</span>
+      <span class="tool-badge">Claude / ChatGPT</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 사회과학 연구 방법론 전문가입니다.
+
+아래 변수에 대한 설문 측정 문항을 개발해줘.
+
+변수명: [예: AI 거버넌스 수준]
+조작적 정의: [예: 조직 내 AI 도입 및 활용을 체계적으로 관리하기 위한 전략, 정책, 프로세스의 수준]
+하위 차원: [예: 전략적 방향성, 데이터 관리 체계, 윤리 가이드라인, 성과 모니터링]
+참고한 선행연구: [예: 저자(연도)의 스케일을 참고]
+
+요청:
+1. 각 하위 차원별 4~5개 문항 (Likert 7점 척도)
+2. 역코딩 문항 1~2개 포함
+3. 각 문항의 출처 또는 근거 논문 명시
+4. 내용 타당도(Content Validity) 관점에서 문항의 적절성 검토
+5. 번역-역번역이 필요한 경우 영문 원문도 함께 제시</div>
+    </div>
+  </div>
+
+  <div class="section-divider">통계 분석 (SPSS, R, Python)</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-green">ChatGPT</span>
+      <span class="prompt-card-title">데이터 업로드 → 자동 분석 + 시각화</span>
+      <span class="tool-badge">ChatGPT Code Interpreter</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">업로드한 설문 데이터(CSV/Excel)를 분석해줘.
+
+분석 순서:
+1. 기초 통계: 각 변수의 평균, 표준편차, 왜도, 첨도
+2. 신뢰도 분석: 각 구성개념별 Cronbach's Alpha
+3. 타당도 분석: 탐색적 요인분석(EFA) — KMO, Bartlett, 요인 적재량
+4. 기술 통계 및 상관관계 분석: Pearson 상관계수 매트릭스
+5. 가설 검증: 다중회귀분석 (독립→종속)
+6. 매개효과 검증: Baron & Kenny 3단계 또는 부트스트래핑
+
+각 분석 결과를:
+- 학술 논문에 바로 사용할 수 있는 표 형식으로 출력
+- APA 형식에 맞게 해석 문장도 함께 작성
+- 유의수준은 *p<.05, **p<.01, ***p<.001로 표기
+
+사용 언어: Python (pandas, statsmodels, scipy)</div>
+    </div>
+    <div class="var-toggle" onclick="toggleVar(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      분석 변형 프롬프트 3개
+    </div>
+    <div class="var-list">
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V1</span><span class="var-label">구조방정식 (SEM)</span></div>
+        <div class="var-prompt" onclick="copyText(this)">이 데이터로 구조방정식 모형(SEM) 분석을 수행해줘. 1) 확인적 요인분석(CFA): 모형 적합도(χ², CFI, TLI, RMSEA, SRMR), 수렴 타당도(AVE, CR), 판별 타당도(Fornell-Larcker) 2) 구조모형: 경로계수, 유의성, R². Python semopy 또는 lavaan(R) 코드로 작성해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V2</span><span class="var-label">조절효과 분석</span></div>
+        <div class="var-prompt" onclick="copyText(this)">독립변수 [___]가 종속변수 [___]에 미치는 영향에서, 조절변수 [___]의 조절효과를 검증해줘. 위계적 회귀분석 3단계로: 1단계: 통제변수, 2단계: 독립변수+조절변수, 3단계: 상호작용항. R² 변화량과 F변화량도 보고해줘.</div>
+      </div>
+      <div class="var-item">
+        <div class="var-item-header"><span class="var-badge">V3</span><span class="var-label">SPSS 구문 생성</span></div>
+        <div class="var-prompt" onclick="copyText(this)">아래 분석을 수행하기 위한 SPSS Syntax를 작성해줘. 분석 내용: 1) 신뢰도 분석 (RELIABILITY), 2) 요인분석 (FACTOR), 3) 상관분석 (CORRELATIONS), 4) 위계적 회귀분석 (REGRESSION). 변수명: [___]. 각 구문에 주석으로 설명을 달아줘.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude</span>
+      <span class="prompt-card-title">분석 결과 해석 + 논문용 문장 작성</span>
+      <span class="tool-badge">Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">아래 통계 분석 결과를 학술 논문의 '결과' 섹션에 들어갈 형태로 해석해줘.
+
+[분석 결과 표 또는 수치를 붙여넣기]
+
+작성 규칙:
+1. APA 형식으로 통계량 보고 (예: β = .45, t = 3.82, p < .001)
+2. 각 가설의 채택/기각 여부를 명시
+3. 결과에 대한 해석을 선행연구와 연결
+4. 표와 그림에 대한 설명 문장도 작성
+5. 한국어 학술 논문 문체로 작성</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S4: 연구 방법론 ====== -->
+<div class="section" id="sec-s4">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--purple);">🔬</div>
+    <h2>연구 방법론 설계</h2>
+  </div>
+  <p class="session-desc">연구 설계, 표본 산정, 질적 연구 분석 등 방법론 관련 AI 활용법입니다.</p>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude</span>
+      <span class="prompt-card-title">연구 방법론 섹션 설계</span>
+      <span class="tool-badge">Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 사회과학 연구방법론 전문가입니다.
+
+아래 연구에 적합한 연구 방법론 섹션을 설계해줘.
+
+연구 주제: [___]
+연구 질문: [___]
+연구 대상: [예: 중앙행정기관 AI 담당 공무원]
+데이터 유형: [양적/질적/혼합]
+
+설계할 내용:
+1. 연구 설계 (횡단/종단, 실험/비실험 등) 및 근거
+2. 모집단 및 표본 추출 방법
+3. 적정 표본 크기 산출 (G*Power 기준 또는 구조방정식 기준)
+4. 데이터 수집 방법 및 절차
+5. 측정 도구 구성 (변수별 문항 수, 척도 유형, 출처)
+6. 분석 방법 및 분석 도구 (SPSS, AMOS, SmartPLS 등)
+7. 연구 윤리 (IRB 관련 고려사항)
+
+각 선택에 대한 방법론적 근거를 함께 설명해줘.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-green">ChatGPT</span>
+      <span class="prompt-card-title">질적 연구 — 인터뷰 코딩 & 주제 분석</span>
+      <span class="tool-badge">ChatGPT / Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">아래 인터뷰 전사 데이터에 대해 주제 분석(Thematic Analysis)을 수행해줘.
+
+[인터뷰 전사 내용 붙여넣기]
+
+분석 절차 (Braun & Clarke, 2006):
+1. 데이터 숙지: 전체 내용의 핵심 메시지 요약
+2. 초기 코드 생성: 의미 있는 단위별로 코드 부여 (코드명 + 해당 원문)
+3. 주제 탐색: 코드를 상위 주제로 묶기
+4. 주제 검토: 코드와 주제의 적합성 확인
+5. 주제 정의: 각 주제의 명칭과 정의
+6. 결과 정리: 주제별 핵심 발견 + 대표 인용문
+
+표 형식으로 정리: | 상위 주제 | 하위 코드 | 빈도 | 대표 인용문 |</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S5: AI 도구 비교 ====== -->
+<div class="section" id="sec-s5">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--amber);">⚖️</div>
+    <h2>연구 목적별 AI 도구 비교</h2>
+  </div>
+  <p class="session-desc">Claude, ChatGPT, Gemini, NotebookLM의 강점을 연구 단계별로 비교합니다.</p>
+
+  <table class="compare-table">
+    <tr><th>연구 단계</th><th>최적 도구</th><th>이유</th></tr>
+    <tr><td><strong>연구 주제 탐색</strong></td><td>🔵 Gemini Deep Research / 🔶 Perplexity Deep Research</td><td>Gemini: Google Scholar 연동. Perplexity: 100+ 소스 자동 검색 → 출처 인용 포함 보고서. 학술 정확도 82.4%.</td></tr>
+    <tr><td><strong>출처 포함 팩트 검색</strong></td><td>🔶 Perplexity AI</td><td>모든 답변에 인라인 인용(출처 번호) 자동 첨부. 환각 최소화. 학술/법률/기술 연구에 가장 높은 정확도.</td></tr>
+    <tr><td><strong>실시간 여론/동향 분석</strong></td><td>⚡ Grok DeepSearch</td><td>X(Twitter) 실시간 데이터 접근. 사회적 담론, 여론 변화, 정책 반응 분석에 유일무이. 상충 정보 추론·종합.</td></tr>
+    <tr><td><strong>대량 문서 분석 (1,000페이지+)</strong></td><td>⚡ Grok (200만 토큰)</td><td>200만 토큰 컨텍스트 = 약 1,500페이지. 법령 전문, 정책 보고서 다수를 한 번에 분석.</td></tr>
+    <tr><td><strong>논문 PDF 분석</strong></td><td>🟣 Claude</td><td>20만 토큰 맥락 → 긴 논문도 한 번에 분석. PDF 직접 업로드. 논리적 요약 강점.</td></tr>
+    <tr><td><strong>다수 문헌 교차 분석</strong></td><td>📒 NotebookLM</td><td>업로드한 문서 안에서만 답변 → 환각 최소화. 최대 50개 소스 동시 분석.</td></tr>
+    <tr><td><strong>데이터 분석 & 시각화</strong></td><td>🟢 ChatGPT (Code Interpreter)</td><td>CSV/Excel 업로드 → Python 코드 자동 실행. 차트 즉시 생성.</td></tr>
+    <tr><td><strong>통계 코드 작성 (R/Python)</strong></td><td>🟣 Claude</td><td>복잡한 분석 코드 생성 능력 우수. 코드 설명도 상세.</td></tr>
+    <tr><td><strong>영어 학술 문체 작성</strong></td><td>🟣 Claude</td><td>학술 문체에 가장 정확. 톤 일관성 유지. 긴 텍스트 번역에 강점.</td></tr>
+    <tr><td><strong>아이디어 브레인스토밍</strong></td><td>🟢 ChatGPT</td><td>다양한 관점 제시. 대화형 탐색에 유연. 범용적.</td></tr>
+    <tr><td><strong>최신 동향 파악</strong></td><td>🔵 Gemini</td><td>실시간 웹 검색. 최신 뉴스/정책/트렌드 반영.</td></tr>
+    <tr><td><strong>논문 초고 교정</strong></td><td>🟣 Claude</td><td>학술적 정확성 + 문법/문체 교정 동시. 구조적 피드백.</td></tr>
+    <tr><td><strong>연구 윤리 검토</strong></td><td>🟣 Claude / 🟢 ChatGPT</td><td>IRB 신청서 초안, 동의서 작성, 윤리적 고려사항 체크리스트.</td></tr>
+  </table>
+
+  <div class="tip-card">
+    <strong>💡 실전 팁: 도구를 조합해서 쓰세요</strong><br>
+    1단계: <strong>Perplexity Deep Research</strong>로 출처 포함 문헌 조사 → 2단계: <strong>Grok DeepSearch</strong>로 실시간 정책/여론 동향 파악 → 3단계: 핵심 논문을 <strong>NotebookLM</strong>에 업로드해서 교차 분석 → 4단계: <strong>Claude</strong>로 문헌 리뷰 초안 작성 → 5단계: <strong>ChatGPT Code Interpreter</strong>로 데이터 분석 → 6단계: <strong>Claude</strong>로 결과 해석 및 영어 번역. 하나의 도구로 모든 걸 하려 하지 마세요.
+  </div>
+
+  <div class="section-divider">Perplexity vs Grok 상세 비교</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#FF6B2B22;color:#FF6B2B;">🔶</span>
+      <span class="prompt-card-title">Perplexity AI — 연구자의 AI 검색 엔진</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>핵심 강점: 모든 답변에 출처(인용 번호)가 자동 첨부</strong>
+
+<strong>Deep Research 모드</strong> (무료 제한적 / Pro 무제한)
+• 2~5분간 100+ 웹페이지를 자동 탐색 → 5~15페이지 구조화된 보고서 생성
+• 학술 논문, 공식 보고서, 신뢰도 높은 소스 우선 참조
+• DRACO 벤치마크에서 학술 연구 정확도 82.4%, 법률 89.4% 달성
+• Claude Opus 4.5/4.6 모델 기반 (Pro/Max 사용자)
+
+<strong>연구 활용 시나리오</strong>
+① 선행연구 조사: 키워드 대신 연구 질문을 자연어로 입력 → 관련 논문 자동 수집
+② Research Gap 발견: "identify the research gap"을 프롬프트에 포함 → 자동 도출
+③ 상반된 연구 결과 정리: 찬반 양측 근거를 출처와 함께 대비
+④ 인용 내보내기: 보고서의 모든 인용을 .txt/.bib로 내보내기 → Zotero에 바로 등록
+
+<strong>주의점</strong>
+• 출처가 있다고 100% 정확한 것은 아님 — 인용된 논문의 원문을 반드시 확인
+• 학술 DB(DBPIA, RISS) 직접 검색 불가 — 웹에 공개된 논문 위주로 탐색
+• 무료 계정은 Deep Research 하루 사용 제한 있음
+
+<strong>요금</strong>: 무료(제한적) / Pro $20/월 / Max $200/월</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#1DA1F222;color:#1A8CD8;">⚡</span>
+      <span class="prompt-card-title">Grok (xAI) — 실시간 데이터 + 대용량 분석의 강자</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>핵심 강점: X(Twitter) 실시간 데이터 + 200만 토큰 컨텍스트</strong>
+
+<strong>DeepSearch 모드</strong>
+• 웹 전체 + X(Twitter) 데이터를 동시에 탐색
+• 상충하는 정보를 추론하고 종합하여 결론 도출
+• 실시간 뉴스, 여론, 정책 반응을 학술 연구에 반영 가능
+• Think 모드: 수학적 추론, 논리 검증에 특화 (Grok 4 Heavy: Humanity's Last Exam 50.7%)
+
+<strong>연구 활용 시나리오</strong>
+① 정책 연구: 정부 정책 발표 → X에서의 전문가/여론 반응을 즉시 분석
+② 대량 문서 분석: 200만 토큰 = 약 1,500페이지. 법령 전문, 백서 다수를 한 번에 투입
+③ 논쟁 분석: 민감하거나 논쟁적인 주제에 대해 양측 입장을 균형 있게 분석 (콘텐츠 필터링이 느슨)
+④ 사회 현상 연구: 특정 이슈에 대한 X 플랫폼의 담론 구조, 여론 변화 추적
+
+<strong>주의점</strong>
+• X 데이터 편향 가능성 — X 사용자는 전체 인구를 대표하지 않음
+• 학술 인용 정확도는 Perplexity보다 낮음 — 학술 출처 검증 반드시 필요
+• 기업 보안 환경에서는 사용 제한이 있을 수 있음
+
+<strong>요금</strong>: 무료(제한적) / SuperGrok $30/월 / SuperGrok Heavy $300/월
+<strong>접속</strong>: grok.com 또는 X앱 내장</div>
+    </div>
+  </div>
+
+  <div class="info-box tip">
+    <strong>Perplexity vs Grok, 언제 어떤 걸 쓸까?</strong><br><br>
+    <strong>Perplexity를 쓸 때:</strong> 학술 논문 검색, 출처가 필요한 팩트 확인, 이론적 프레임워크 탐색, 학술지 타겟팅 → <em>"정확한 출처가 필요한 학술 작업"</em><br><br>
+    <strong>Grok을 쓸 때:</strong> 최신 정책 동향, 여론/담론 분석, 대규모 문서 일괄 분석, 논쟁적 주제의 다면 탐색 → <em>"실시간성과 맥락이 중요한 연구"</em><br><br>
+    <strong>둘 다 쓸 때:</strong> Perplexity로 학술 근거를 수집하고, Grok으로 실시간 맥락/여론을 보완 → 가장 풍부한 리서치
+  </div>
+</div>
+
+<!-- ====== S6: 논문 AI 사이트 ====== -->
+<div class="section" id="sec-s6">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--green);">🌐</div>
+    <h2>논문 작성에 도움되는 AI 사이트</h2>
+  </div>
+  <p class="session-desc">범용 AI 외에, 학술 연구에 특화된 AI 도구들입니다.</p>
+
+  <div class="section-divider">AI 검색 & 리서치 엔진</div>
+
+  <div class="site-grid">
+    <div class="site-card">
+      <div class="icon" style="background:#FF6B2B18">🔶</div>
+      <div>
+        <h4>Perplexity AI — Deep Research</h4>
+        <a class="url" href="https://perplexity.ai" target="_blank">perplexity.ai</a>
+        <div class="desc">모든 답변에 출처 인용 자동 첨부. Deep Research 모드로 100+ 소스 분석 → 구조화된 보고서 생성. 학술 연구 정확도 82.4%. 인용 내보내기 가능.</div>
+        <span class="site-tag" style="background:#FF6B2B18;color:#FF6B2B">출처 기반 리서치</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:#1DA1F218">⚡</div>
+      <div>
+        <h4>Grok — DeepSearch</h4>
+        <a class="url" href="https://grok.com" target="_blank">grok.com</a>
+        <div class="desc">X(Twitter) 실시간 데이터 통합 검색. 상충 정보 추론·종합. 200만 토큰 컨텍스트로 대용량 문서 분석. 정책/여론/담론 연구에 강점.</div>
+        <span class="site-tag" style="background:#1DA1F218;color:#1A8CD8">실시간 심층 검색</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">논문 검색 & 분석 특화</div>
+
+  <div class="site-grid">
+    <div class="site-card">
+      <div class="icon" style="background:var(--ssu-blue-light)">🔍</div>
+      <div>
+        <h4>Elicit</h4>
+        <a class="url" href="https://elicit.com" target="_blank">elicit.com</a>
+        <div class="desc">AI 기반 논문 검색 엔진. 연구 질문을 자연어로 입력하면 관련 논문을 찾아 핵심 결과를 자동 추출. 문헌 리뷰 표를 자동 생성.</div>
+        <span class="site-tag" style="background:var(--ssu-blue-light);color:var(--ssu-blue)">문헌 검색</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--teal-light)">📊</div>
+      <div>
+        <h4>Consensus</h4>
+        <a class="url" href="https://consensus.app" target="_blank">consensus.app</a>
+        <div class="desc">학술 논문만을 대상으로 한 AI 검색. "X가 Y에 영향을 미치는가?" 같은 질문에 논문 기반 답변. Yes/No/Mixed 결과 분류.</div>
+        <span class="site-tag" style="background:var(--teal-light);color:var(--teal)">근거 기반 검색</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--purple-light)">📖</div>
+      <div>
+        <h4>Semantic Scholar</h4>
+        <a class="url" href="https://www.semanticscholar.org" target="_blank">semanticscholar.org</a>
+        <div class="desc">AI2 운영. TLDR(한 줄 요약) 자동 생성, 인용 관계 그래프, 영향력 지표 제공. 2억+ 논문 데이터베이스.</div>
+        <span class="site-tag" style="background:var(--purple-light);color:var(--purple)">논문 탐색</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--green-light)">🔗</div>
+      <div>
+        <h4>Connected Papers</h4>
+        <a class="url" href="https://www.connectedpapers.com" target="_blank">connectedpapers.com</a>
+        <div class="desc">하나의 논문을 입력하면 관련 논문들의 시각적 그래프 생성. 선행연구와 후속 연구를 한눈에 파악. 새로운 논문 발견에 유용.</div>
+        <span class="site-tag" style="background:var(--green-light);color:var(--green)">관계 시각화</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--amber-light)">📐</div>
+      <div>
+        <h4>SciSpace (Typeset)</h4>
+        <a class="url" href="https://typeset.io" target="_blank">typeset.io</a>
+        <div class="desc">논문 PDF를 업로드하면 AI가 내용을 설명. 수식, 표, 그래프까지 해석. 논문 작성 시 저널 포맷 자동 맞춤(2만+ 저널 템플릿).</div>
+        <span class="site-tag" style="background:var(--amber-light);color:var(--amber)">논문 이해 & 포맷</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">글쓰기 & 교정 특화</div>
+
+  <div class="site-grid">
+    <div class="site-card">
+      <div class="icon" style="background:var(--coral-light)">✍️</div>
+      <div>
+        <h4>Writefull</h4>
+        <a class="url" href="https://www.writefull.com" target="_blank">writefull.com</a>
+        <div class="desc">학술 논문 전용 문법/문체 교정. 일반 영어가 아닌 학술 영어 코퍼스 기반. Overleaf, Word 플러그인 지원. Abstract/Title 생성기.</div>
+        <span class="site-tag" style="background:var(--coral-light);color:var(--coral)">학술 영어 교정</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--ssu-blue-light)">🌐</div>
+      <div>
+        <h4>DeepL Write</h4>
+        <a class="url" href="https://www.deepl.com/write" target="_blank">deepl.com/write</a>
+        <div class="desc">AI 번역 + 문장 교정. 학술 문체를 선택할 수 있음. 한국어↔영어 번역 품질이 Google 번역보다 자연스러움.</div>
+        <span class="site-tag" style="background:var(--ssu-blue-light);color:var(--ssu-blue)">번역 & 교정</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--red-light)">🔎</div>
+      <div>
+        <h4>Grammarly</h4>
+        <a class="url" href="https://www.grammarly.com" target="_blank">grammarly.com</a>
+        <div class="desc">영어 문법/맞춤법 교정의 기본. Academic 톤 설정 가능. Chrome 확장, Word 플러그인으로 실시간 교정.</div>
+        <span class="site-tag" style="background:var(--red-light);color:var(--red)">영문 교정</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">참고문헌 관리 & 기타</div>
+
+  <div class="site-grid">
+    <div class="site-card">
+      <div class="icon" style="background:var(--purple-light)">📚</div>
+      <div>
+        <h4>Zotero + AI 확장</h4>
+        <a class="url" href="https://www.zotero.org" target="_blank">zotero.org</a>
+        <div class="desc">무료 참고문헌 관리 도구. AI 플러그인(ZotLit, Aria)으로 논문 자동 요약, 태그 분류. Word/Google Docs 인용 자동 삽입.</div>
+        <span class="site-tag" style="background:var(--purple-light);color:var(--purple)">참고문헌 관리</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--teal-light)">📈</div>
+      <div>
+        <h4>Research Rabbit</h4>
+        <a class="url" href="https://www.researchrabbit.ai" target="_blank">researchrabbit.ai</a>
+        <div class="desc">"학술 논문의 Spotify". 좋아하는 논문을 추가하면 관련 논문을 AI가 추천. 시각적 탐색. Zotero 연동.</div>
+        <span class="site-tag" style="background:var(--teal-light);color:var(--teal)">논문 추천</span>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="icon" style="background:var(--amber-light)">🎨</div>
+      <div>
+        <h4>Gamma</h4>
+        <a class="url" href="https://gamma.app" target="_blank">gamma.app</a>
+        <div class="desc">AI 기반 프레젠테이션 생성. 학회 발표 자료를 빠르게 제작. 텍스트 입력 → 슬라이드 자동 구성.</div>
+        <span class="site-tag" style="background:var(--amber-light);color:var(--amber)">발표 자료</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S7: 프롬프트 원칙 ====== -->
+<div class="section" id="sec-s7">
+  <div class="session-header">
+    <div class="session-num" style="background:var(--ssu-blue);">💡</div>
+    <h2>학술 연구를 위한 프롬프트 원칙</h2>
+  </div>
+
+  <div class="section-divider">5대 원칙</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-blue">01</span>
+      <span class="prompt-card-title">학자 역할을 부여하라</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 IT정책/공공행정 분야의 선임 연구자이며, 구조방정식 모형(SEM)과 질적 연구 방법론에 능숙합니다. SSCI급 학술지 게재 경험이 풍부합니다.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-teal">02</span>
+      <span class="prompt-card-title">연구 맥락을 충분히 제공하라</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">본 연구는 한국 공공부문을 대상으로 합니다. 연구 대상은 중앙행정기관 AI 담당 공무원(5급~9급)이며, 2026년 4~5월에 온라인 설문을 실시합니다. 이론적 배경은 기술수용모델(TAM)과 제도적 동형화 이론을 통합한 프레임워크입니다.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-coral">03</span>
+      <span class="prompt-card-title">출력 형식을 학술 기준으로 지정하라</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">결과를 다음 형식으로 정리해줘:
+- APA 7th Edition 형식 준수
+- 통계량은 β, t, p, R² 등을 정확히 보고
+- 표는 학술 논문에 바로 삽입 가능한 형태
+- 인용은 (저자, 연도) 형식
+- 한국어 학술 논문 문체 (경어체 사용하지 않음)</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-amber">04</span>
+      <span class="prompt-card-title">검증 요청을 반드시 포함하라</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">주의사항:
+- AI가 생성한 참고문헌은 실제 존재 여부를 확인할 수 없으므로, [검증 필요] 태그를 붙여줘
+- 추정이나 가정이 포함된 부분에는 [추정] 라벨을 명시해줘
+- 통계적 해석에서 주의할 점이 있으면 별도로 경고해줘
+- 이 분석에서 발생할 수 있는 방법론적 한계를 마지막에 정리해줘</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">05</span>
+      <span class="prompt-card-title">단계적으로 요청하라 (Chain of Thought)</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">한 번에 모든 것을 요청하지 말고, 단계별로 진행해줘:
+
+1단계: 먼저 연구 질문과 가설의 논리적 타당성을 검토해줘
+2단계: 타당하다면, 적합한 분석 방법론을 제안해줘
+3단계: 내가 동의하면, 해당 분석의 구체적 절차를 설계해줘
+4단계: 각 단계가 완료되면 다음으로 넘어가기 전에 내 확인을 받아줘
+
+각 단계의 결과에 대한 피드백을 주면 반영해서 수정해줘.</div>
+    </div>
+  </div>
+
+  <div class="section-divider">고급 전략</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:var(--deep);color:#fff;">전략 1</span>
+      <span class="prompt-card-title">메타프롬프팅 — "최적의 프롬프트를 AI에게 만들게 하라"</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default">프롬프트를 어떻게 써야 할지 모르겠을 때, AI에게 "이 작업에 최적화된 프롬프트를 대신 설계해달라"고 요청하는 전략입니다. AI가 프롬프트 설계의 전문가이므로, 한 단계를 거치는 것만으로 결과물의 품질이 크게 달라집니다.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:var(--deep);color:#fff;">예시</span>
+      <span class="prompt-card-title">메타프롬프팅 — 연구 활용형</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">나는 IT정책경영 분야 박사과정 학생이야.
+
+아래 작업을 AI에게 시키려고 하는데, 최고의 결과를 얻을 수 있는 프롬프트를 대신 작성해줘.
+
+작업: [예: 공공부문 AI 거버넌스에 관한 최근 5년간 선행연구를 체계적으로 분류하고, 연구 갭을 도출하고 싶어]
+
+조건:
+- 역할 부여, 맥락 설명, 출력 형식 지정을 포함해줘
+- 학술 연구에 적합한 수준으로 구체적인 프롬프트를 만들어줘
+- 이 프롬프트를 그대로 복사해서 쓸 수 있게 완성형으로 작성해줘</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:var(--amber);color:#fff;">전략 2</span>
+      <span class="prompt-card-title">ABA (Ask Before Answer) — "답하기 전에 먼저 물어보게 하라"</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default">AI에게 바로 답하게 하면 AI가 스스로 가정을 세우고 일반적인 결과를 만들어 냅니다. ABA 전략은 "답하기 전에, 내 연구 상황에 맞는 맞춤 답변을 위해 필요한 질문을 먼저 해달라"고 지시하는 것입니다. 마치 지도교수가 연구 계획을 들은 뒤 "이건 생각해봤어?"라고 물어보는 것처럼요.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:var(--amber);color:#fff;">예시</span>
+      <span class="prompt-card-title">ABA — 연구 설계 활용형</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">당신은 사회과학 연구방법론 전문가입니다.
+
+나는 박사 논문의 연구 방법론을 설계하려고 해. 주제는 [___]이야.
+
+바로 방법론을 제안하지 말고, 최적의 방법론을 설계하기 위해 내가 먼저 답해야 할 질문을 10가지 만들어줘.
+각 질문이 왜 중요한지 이유를 한 줄로 설명해줘.
+
+내가 답변하면, 그 내용을 바탕으로 맞춤형 연구 방법론을 설계해줘.</div>
+    </div>
+  </div>
+
+  <div class="info-box warn">
+    <strong style="color:var(--coral);">AI 활용 시 반드시 기억할 3가지</strong><br><br>
+    <strong>① 환각(Hallucination)</strong> — AI가 존재하지 않는 논문을 자신 있게 인용합니다. 모든 참고문헌은 Google Scholar, DBPIA에서 반드시 검증하세요.<br><br>
+    <strong>② AI = 초안 도구</strong> — AI 출력을 그대로 논문에 사용하면 학술 윤리 위반입니다. 반드시 본인이 재작성하고, AI 활용 사실을 명시하세요.<br><br>
+    <strong>③ 통계는 이해한 뒤 사용</strong> — AI가 생성한 통계 코드와 해석을 이해하지 못한 채 사용하면 심사에서 지적받습니다. 분석 원리를 먼저 이해한 뒤 AI를 효율 도구로 활용하세요.
+  </div>
+</div>
+
+<!-- ====== S8: Obsidian ====== -->
+<div class="section" id="sec-s8">
+  <div class="session-header">
+    <div class="session-num" style="background:linear-gradient(135deg,#7C3AED,#6D28D9);">🗃️</div>
+    <h2>Obsidian으로 구축하는 AI 연구 시스템</h2>
+  </div>
+  <p class="session-desc">Obsidian은 로컬 마크다운 기반 지식 관리 도구입니다. AI 플러그인과 결합하면, 수년간 축적한 연구 노트가 AI가 검색·추론할 수 있는 '제2의 두뇌'가 됩니다.</p>
+
+  <div class="info-box">
+    <strong>왜 Obsidian인가?</strong> — Notion, Evernote 등과 달리 모든 데이터가 로컬 마크다운 파일로 저장됩니다. 특정 서비스에 종속되지 않고, 어떤 AI 모델(Claude, GPT, Gemini, 로컬 모델)과도 연동할 수 있습니다. 2026년 현재 <strong>150만 명</strong> 이상이 사용 중이며, 2,700개 이상의 커뮤니티 플러그인이 있습니다.
+  </div>
+
+  <div class="section-divider">시작하기: 설치 & 기본 설정</div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-icon">💻</div>
+      <div class="tool-name">Obsidian 설치</div>
+      <div class="tool-desc">Windows/Mac/Linux/iOS/Android 모두 지원. 무료 사용 가능 (Sync/Publish만 유료).</div>
+      <a class="tool-link" href="https://obsidian.md" target="_blank">obsidian.md →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📂</div>
+      <div class="tool-name">연구용 Vault 구조</div>
+      <div class="tool-desc">아래 추천 폴더 구조를 참고하여 연구 전용 Vault를 만드세요.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#7C3AED22;color:#7C3AED;">구조</span>
+      <span class="prompt-card-title">연구자를 위한 추천 Vault 폴더 구조</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="font-family:Consolas,monospace;font-size:.8rem;cursor:default">📁 My Research Vault/
+├── 📁 00-Inbox/           ← 빠르게 메모하는 곳 (나중에 분류)
+├── 📁 01-Literature/      ← 논문 노트 (1논문 = 1노트)
+│   ├── Kim2024-AI거버넌스.md
+│   └── Lee2023-디지털혁신.md
+├── 📁 02-Concepts/        ← 개념/이론 정리 (제텔카스텐 방식)
+│   ├── 기술수용모델(TAM).md
+│   └── 제도적동형화.md
+├── 📁 03-Projects/        ← 진행 중인 연구/논문별
+│   ├── 📁 박사논문/
+│   └── 📁 학회발표_2026/
+├── 📁 04-Methods/         ← 연구방법론 노트
+│   ├── 구조방정식(SEM).md
+│   └── 질적연구-주제분석.md
+├── 📁 05-Raw/             ← 원본 자료 (PDF, 클리핑)
+├── 📁 06-Templates/       ← 노트 템플릿
+│   ├── 논문노트_템플릿.md
+│   └── 개념노트_템플릿.md
+└── 📁 07-Outputs/         ← AI가 생성한 위키/요약</div>
+    </div>
+  </div>
+
+  <div class="section-divider">핵심 AI 플러그인 4종</div>
+
+  <div class="info-box tip">
+    <strong>플러그인 설치 방법</strong> — 설정(⚙️) → 커뮤니티 플러그인 → "커뮤니티 플러그인 켜기" → "탐색" → 플러그인 이름 검색 → 설치 → 활성화. API 키가 필요한 플러그인은 설정에서 OpenAI/Anthropic API 키를 입력합니다.
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#10B98122;color:#10B981;">플러그인 1</span>
+      <span class="prompt-card-title">Smart Connections — Vault 전체를 AI가 읽는다</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>기능:</strong> Vault의 모든 노트를 벡터 임베딩으로 변환 → AI가 의미 기반 검색(시맨틱 검색) 수행. "이 노트와 관련된 다른 노트"를 자동으로 찾아줌.
+
+<strong>연구 활용:</strong>
+• 논문 노트를 작성하면, 관련된 다른 논문 노트가 사이드바에 자동 추천
+• "AI 거버넌스와 관련된 내 노트를 모두 찾아줘" — 키워드가 달라도 의미 기반으로 검색
+• Chat 기능으로 Vault 전체에 대해 Q&A 가능
+
+<strong>설정 팁:</strong> 설정에서 "Exclusions"에 05-Raw 폴더를 제외하면 원본 PDF 대신 직접 작성한 노트 위주로 검색됩니다.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#3B82F622;color:#3B82F6;">플러그인 2</span>
+      <span class="prompt-card-title">Copilot for Obsidian — Vault 안에서 ChatGPT/Claude 사용</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>기능:</strong> Obsidian 안에서 바로 ChatGPT/Claude/Gemini와 대화. 가장 강력한 기능은 <strong>Vault Q&A</strong> — 내 전체 노트를 맥락으로 활용한 AI 대화.
+
+<strong>연구 활용:</strong>
+• "내 문헌 노트들 중에서 TAM 모델을 사용한 연구를 정리해줘" → 내 노트 기반으로 답변
+• 논문 초안 작성 시 관련 노트를 자동 참조하면서 글쓰기
+• 프롬프트에 [[노트이름]]을 넣으면 해당 노트 내용이 맥락에 포함됨
+
+<strong>설정 팁:</strong> 설정 → Default Model에서 Claude를 선택하면 학술 글쓰기에 더 적합합니다. Pro 구독 시 PDF도 검색 가능.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#F59E0B22;color:#D97706;">플러그인 3</span>
+      <span class="prompt-card-title">Zotero Integration — 참고문헌 자동 연동</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>기능:</strong> Zotero에 저장한 논문을 Obsidian 노트로 자동 변환. 메타데이터(저자, 연도, 학술지, 태그), 하이라이트, 메모가 마크다운 노트로 들어옴.
+
+<strong>연구 활용:</strong>
+• Zotero에서 논문 읽으며 하이라이트 → 자동으로 Obsidian 노트에 반영
+• 논문 노트에 자동으로 서지 정보 + 인용 키 삽입
+• Dataview 플러그인과 결합 → "2024년 이후 TAM 관련 논문 목록" 자동 생성
+
+<strong>필수 설정:</strong> Zotero에 "Better BibTeX" 플러그인 설치 → Obsidian에 "Zotero Integration" 플러그인 설치 → 템플릿 설정에서 논문 노트 양식 지정</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#EC489922;color:#DB2777;">플러그인 4</span>
+      <span class="prompt-card-title">Dataview — 연구 노트를 데이터베이스처럼 쿼리</span>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" style="background:transparent;border:none;padding:0;font-size:.84rem;cursor:default"><strong>기능:</strong> 노트의 프론트매터(YAML 메타데이터)를 기반으로 자동 테이블/목록 생성. SQL과 유사한 쿼리로 노트를 필터링.
+
+<strong>연구 활용 예시:</strong>
+
+문헌 리뷰 현황표 자동 생성:
+```dataview
+TABLE 저자, 연도, 방법론, 주요발견
+FROM "01-Literature"
+WHERE contains(tags, "AI거버넌스")
+SORT 연도 DESC
+```
+→ AI 거버넌스 관련 논문 노트를 자동으로 테이블로 정리
+
+연구 진행 상황 추적:
+```dataview
+TABLE status, due-date
+FROM "03-Projects/박사논문"
+WHERE status != "완료"
+SORT due-date ASC
+```</div>
+    </div>
+  </div>
+
+  <div class="section-divider">실전 워크플로우: 논문 리뷰 → AI 분석 → 글쓰기</div>
+
+  <div class="workflow-card">
+    <h3>Obsidian + AI 논문 리뷰 파이프라인</h3>
+    <div class="workflow-steps">
+      <span class="wf-step">📄 Zotero에 논문 저장</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📥 Obsidian으로 자동 가져오기</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">📝 논문 노트 작성 (템플릿)</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">🔗 개념 노트와 양방향 링크</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">🤖 Smart Connections로 관련 노트 자동 탐색</span>
+      <span class="wf-arrow">→</span>
+      <span class="wf-step">💬 Copilot으로 Vault 기반 문헌 리뷰 초안</span>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step" style="background:#7C3AED22;color:#7C3AED;">템플릿</span>
+      <span class="prompt-card-title">논문 노트 템플릿 (Obsidian용)</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">---
+tags: [논문, 미분류]
+저자: 
+연도: 
+학술지: 
+DOI: 
+방법론: 
+키워드: []
+status: 읽는중
+관련프로젝트: 
+---
+
+# {{title}}
+
+## 연구 목적
+- 
+
+## 이론적 배경
+- 사용된 이론/모델: 
+- 핵심 개념: [[]]
+
+## 연구 방법
+- 연구 설계: 
+- 데이터: 
+- 분석 방법: 
+- 표본: 
+
+## 주요 발견
+1. 
+2. 
+3. 
+
+## 한계점 & 향후 연구
+- 
+
+## 내 연구와의 연결
+- [[박사논문]]과의 관련성: 
+- 인용할 포인트: 
+
+## 핵심 인용문
+> "..." (p.)
+
+## 내 생각/메모
+- </div>
+    </div>
+  </div>
+
+  <div class="section-divider">고급: Claude Code + Obsidian MCP 연동</div>
+
+  <div class="info-box">
+    <strong>Andrej Karpathy의 LLM Wiki 패턴</strong> — OpenAI 공동창업자 카파시가 제안한 방법입니다. 원본 자료를 Raw 폴더에 넣고, AI에게 "이 자료들을 읽고 위키를 만들어줘"라고 시키면, AI가 자동으로 개념별 노트를 생성하고, 상호 링크를 걸고, 인덱스를 만듭니다. 수동으로 노트를 정리할 필요가 없어집니다.
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude Code</span>
+      <span class="prompt-card-title">논문 PDF → 자동 위키 생성</span>
+      <span class="tool-badge">Claude Code (터미널)</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">05-Raw 폴더에 있는 논문 PDF들을 모두 읽고, 07-Outputs 폴더에 위키를 만들어줘.
+
+규칙:
+1. 각 핵심 개념에 대해 독립된 .md 파일 생성 (02-Concepts 형식)
+2. 각 논문에 대해 요약 노트 생성 (01-Literature 형식)  
+3. 모든 노트에 [[양방향 링크]]로 관련 개념/논문을 연결
+4. 프론트매터에 tags, 저자, 연도, 키워드 메타데이터 포함
+5. _index.md에 전체 목록과 한 줄 요약 정리
+6. 논문 간 상반된 주장이 있으면 [!contradiction] 표시
+
+기존 01-Literature, 02-Concepts 폴더의 노트와도 연결해줘.</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-step step-purple">Claude Code</span>
+      <span class="prompt-card-title">신규 자료 추가 시 위키 업데이트</span>
+      <span class="tool-badge">Claude Code</span>
+      <button class="copy-btn" onclick="copyFromCard(this)">📋 복사</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" onclick="copyText(this)">05-Raw 폴더에 새로운 논문 3편을 추가했어. 
+
+이 논문들을 읽고 기존 위키에 통합해줘:
+- 기존 개념 노트에 새로운 정보가 있으면 업데이트
+- 새로운 개념이 나오면 새 노트 생성
+- 기존 논문과 새 논문 간 연결 관계 추가
+- _index.md 업데이트</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Obsidian 연구 활용 실전 팁</div>
+
+  <div class="tip-card">
+    <strong>💡 제텔카스텐(Zettelkasten) 방식으로 노트하기</strong><br>
+    논문을 읽을 때 요약만 하지 말고, <strong>"이 논문이 내 연구에 어떤 의미인지"를 자기 말로</strong> 적으세요. 그리고 관련 개념에 [[양방향 링크]]를 걸어두면, 시간이 지날수록 노트 간 연결이 풍부해지고, AI가 이 연결을 활용해서 더 맞춤화된 답변을 합니다.
+  </div>
+
+  <div class="tip-card">
+    <strong>💡 Graph View로 연구 지형도 파악하기</strong><br>
+    Obsidian의 그래프 뷰는 노트 간 연결을 시각화합니다. 문헌 리뷰를 진행하면서 어떤 개념이 가장 많은 논문과 연결되는지, 고립된(아직 연결이 부족한) 개념은 무엇인지 한눈에 파악할 수 있습니다. 이것이 곧 <strong>Research Gap</strong>의 시각적 단서가 됩니다.
+  </div>
+
+  <div class="tip-card">
+    <strong>💡 Daily Note로 연구 일지 쓰기</strong><br>
+    매일 연구 일지를 쓰세요. "오늘 읽은 논문", "떠오른 아이디어", "해결해야 할 문제"를 적고, 관련 노트에 링크를 걸어두면 나중에 연구 과정을 추적할 수 있습니다. 학위 논문 심사 때 연구 과정을 설명하는 데에도 유용합니다.
+  </div>
+
+  <div class="info-box">
+    <strong>추천 학습 자료</strong><br><br>
+    • <strong>The Effortless Academic</strong> (effortlessacademic.com) — 연구자를 위한 Obsidian + AI 무료 강좌<br>
+    • <strong>Obsidian Hub</strong> (publish.obsidian.md/hub) — 공식 커뮤니티 리소스<br>
+    • <strong>Obsidian 한국 커뮤니티</strong> — 네이버 카페, Discord에서 한국어 도움을 받을 수 있습니다<br>
+    • <strong>NxCode AI Second Brain Guide</strong> (nxcode.io) — Obsidian + AI 통합 가이드 (2026)
+  </div>
+</div>
+
+</div><!-- .main -->
+
+<div class="toast" id="toast">복사되었습니다 ✓</div>
+<div class="font-ctrl">
+  <button onclick="changeFontSize(-1)">A-</button>
+  <button onclick="changeFontSize(1)">A+</button>
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+    btn.classList.add('active');
+    document.getElementById('sec-'+btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+function toggleVar(el){el.classList.toggle('open');el.nextElementSibling.classList.toggle('open')}
+function copyText(el){
+  var t=el.textContent.trim();
+  navigator.clipboard.writeText(t).then(function(){showToast()});
+}
+function copyFromCard(btn){
+  var card=btn.closest('.prompt-card');
+  var el=card.querySelector('.prompt-text');
+  if(el){navigator.clipboard.writeText(el.textContent.trim()).then(function(){btn.classList.add('copied');showToast();setTimeout(function(){btn.classList.remove('copied')},1500)})}
+}
+var toastTimer;
+function showToast(){var t=document.getElementById('toast');t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},1800)}
+var currentSize=15;
+function changeFontSize(d){currentSize=Math.max(12,Math.min(20,currentSize+d));document.body.style.fontSize=currentSize+'px'}
+</script>
+</body>
+</html>
